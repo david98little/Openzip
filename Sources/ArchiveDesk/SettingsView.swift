@@ -217,7 +217,7 @@ struct AboutView: View {
                     .padding(.top, 13)
 
                 VStack(spacing: 0) {
-                    aboutRow(label: "归档引擎", value: "7-Zip 26.00 · LGPL")
+                    aboutRow(label: "归档引擎", value: "7-Zip 26.00 · 混合开源许可")
                     Rectangle()
                         .fill(Color.primary.opacity(0.085))
                         .frame(height: 1)

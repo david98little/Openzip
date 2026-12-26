@@ -4,7 +4,17 @@
 
 > **平台进展：** macOS 版本已开源；**Windows 版本正在推进中**，后续进展将在本仓库更新。当前仓库仅包含 macOS 实现。
 
-## 当前版本 0.4.3
+## 下载安装（macOS）
+
+从 [GitHub Releases](https://github.com/david98little/Openzip/releases/latest) 下载正式发布包：
+
+- **`Openzip-0.4.4.dmg`**：推荐。打开磁盘映像，将 `Openzip.app` 拖入“应用程序”。
+- **`Openzip-0.4.4.zip`**：应用压缩包，解压后把 `Openzip.app` 放入“应用程序”。
+- Release 页同时提供源码、7-Zip 对应源码和 `Openzip-0.4.4-SHA256SUMS.txt` 供核对。下载后可在同一目录运行 `shasum -a 256 -c Openzip-0.4.4-SHA256SUMS.txt`。
+
+当前发布构建要求 **macOS 27 或更新版本**，仅包含 **Apple silicon（arm64）** 可执行文件。安装包采用 ad-hoc 临时签名，未经 Apple Developer ID 签名或公证，首次打开可能被 Gatekeeper 拦截，请在系统设置中确认允许从本仓库下载的应用。开源许可全文与对应第三方源码已包含在应用及 Release 附件中。
+
+## 当前版本 0.4.4
 
 ### 浏览与分栏
 

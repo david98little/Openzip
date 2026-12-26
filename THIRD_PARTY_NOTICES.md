@@ -8,7 +8,7 @@ Openzip 的原创源代码、文档与 OZ 图标资产采用 [MIT 许可证](LIC
 - **原始分发文件校验值（SHA-256）**：`a00f6d085a82a95f6dfc69ea150e05234a12b6d5d134325dddb964cae6817488`。2026-12-22 从 7-Zip 官网取得 `7z2600-mac.tar.xz`（SHA-256 `8a2ea734b52b2cb7d568f5f13e0a137bea3004b221bdbee53197728a9051c849`，通过 `xz -t`），流式比对确认其中 `7zz` 与 `License.txt` 分别和 `Vendor/7zz`、`Vendor/7-Zip-License.txt` 逐字节相同；该临时核验档不随项目保存。安装副本会因重新签名而具有不同哈希。
 - **使用方式**：主应用通过独立子进程调用引擎；系统快速查看扩展使用进程内 `NativeArchiveReader`，不调用该二进制。`ArchiveService.engineURL()` 在运行时还可能采用环境变量覆盖或本机其它候选路径，见 [SECURITY.md](SECURITY.md)。
 - **版权**：7-Zip Copyright (C) 1999-2026 Igor Pavlov；其中包含的其他组件版权归属见上游许可文件。
-- **实际许可**：这是**混合许可**。大部分代码为 GNU LGPL（2.1 或更高版本），部分为带 unRAR 限制的 GNU LGPL，部分为 BSD 3-Clause 或 BSD 2-Clause。应用“关于”页的简短“LGPL”标签只是摘要，不替代完整条款。
+- **实际许可**：这是**混合许可**。大部分代码为 GNU LGPL（2.1 或更高版本），部分为带 unRAR 限制的 GNU LGPL，部分为 BSD 3-Clause 或 BSD 2-Clause。应用“关于”页以“混合开源许可”作摘要；具体权利义务以本声明、上游许可文件与所附完整许可证正文为准。
 
 ### 许可文本、对应源码与修改说明
 
@@ -16,7 +16,7 @@ Openzip 的原创源代码、文档与 OZ 图标资产采用 [MIT 许可证](LIC
 - [`Vendor/LGPL-2.1.txt`](Vendor/LGPL-2.1.txt) 是 GNU 官方发布的 **GNU Lesser General Public License Version 2.1** 完整正文，于 2026-12-22 取自 <https://www.gnu.org/licenses/old-licenses/lgpl-2.1.txt>，SHA-256 为 `20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95`。该文件准许原文复制与分发。
 - [`Vendor/7-Zip-26.00-src.tar.xz`](Vendor/7-Zip-26.00-src.tar.xz) 是官方发布的 **7-Zip 26.00 对应源码归档**，从 <https://www.7-zip.org/a/7z2600-src.tar.xz> 下载于 2026-12-22，大小 1.5 MiB，SHA-256 为 `3e596155744af055a77fc433c703d54e3ea9212246287b5b1436a6beac060f16`。归档通过 `xz -t` 完整性检查；只读查看其中的 `C/7zVersion.h` 显示版本 `26.00`、日期 `2026-02-12`。归档保留上游的 `DOC/License.txt`、`DOC/copying.txt`、`DOC/unRarLicense.txt` 等原始文件。项目工具不执行该源码归档，它供审阅、重建及履行源码提供义务使用。
 - **关于重新签名**：`Scripts/install_local.sh` 会把应用内副本 `Contents/Resources/7zz` 重新做 ad-hoc 签名，以便统一本机安装校验。仓库中的原始二进制与安装后的副本哈希不同（已核验安装副本 SHA-256 前缀为 `509890a8b0b4`）；项目没有记录对 7-Zip 源码的功能补丁，签名封装的变更不应被理解为上游对 Openzip 的认可。
-- 当前源码包及 `Scripts/package_release.sh` 生成物包含上述完整 LGPL 正文、上游说明和对应源码归档。**在准备这些文档之前构建的本机应用包仅内嵌了上游 `7-Zip-License.txt`**；对外分发二进制前应重新构建或同时附上这些材料，不要只分发旧 DMG 而不提供完整许可与对应源码。离线分发时，请自行确保接收者能够取得对应源码；有疑问时请咨询专业法律人士。
+- 自 **0.4.4（build 23）** 起，发布包在应用 `Contents/Resources/` 内嵌 MIT `LICENSE`、本声明、完整 `LGPL-2.1.txt`、上游 `7-Zip-License.txt` 与对应的 `7-Zip-26.00-src.tar.xz`，并随发布附件提供第三方源码副本。更早的本地 0.4.0–0.4.3 构建只内嵌了上游许可说明；如你持有这些旧包，请以包含完整材料的 0.4.4 或更新版本替代。离线分发时，接收者可从应用内或随附附件取得对应源码；有疑问时请咨询专业法律人士。
 
 上游链接：<https://www.7-zip.org/> · 官方下载页：<https://www.7-zip.org/download.html>。Openzip 与 7-Zip 项目及 Igor Pavlov 没有隶属或背书关系；“7-Zip”等名称仅用于说明组件来源。
 

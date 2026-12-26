@@ -66,10 +66,21 @@ if [[ ! -f "$SEVENZIP_SOURCE" ]]; then
     exit 1
 fi
 cp "$SEVENZIP_SOURCE" "$OUT/Openzip-$VERSION-第三方源码-7-Zip-26.00.tar.xz"
+CHECKSUMS="$OUT/Openzip-$VERSION-SHA256SUMS.txt"
+(
+    cd "$OUT"
+    shasum -a 256 \
+        "Openzip-$VERSION.dmg" \
+        "Openzip-$VERSION.zip" \
+        "Openzip-$VERSION-源码.zip" \
+        "Openzip-$VERSION-图标.png" \
+        "Openzip-$VERSION-第三方源码-7-Zip-26.00.tar.xz" > "$CHECKSUMS"
+)
 
 unzip -tq "$OUT/Openzip-$VERSION.zip" >/dev/null
 unzip -tq "$OUT/Openzip-$VERSION-源码.zip" >/dev/null
 hdiutil verify "$OUT/Openzip-$VERSION.dmg" >/dev/null
+(cd "$OUT" && shasum -a 256 -c "Openzip-$VERSION-SHA256SUMS.txt" >/dev/null)
 
 echo "Openzip $VERSION 发布包已完成："
-ls -lh "$OUT/Openzip-$VERSION.dmg" "$OUT/Openzip-$VERSION.zip" "$OUT/Openzip-$VERSION-源码.zip" "$OUT/Openzip-$VERSION-图标.png" "$OUT/Openzip-$VERSION-第三方源码-7-Zip-26.00.tar.xz"
+ls -lh "$OUT/Openzip-$VERSION.dmg" "$OUT/Openzip-$VERSION.zip" "$OUT/Openzip-$VERSION-源码.zip" "$OUT/Openzip-$VERSION-图标.png" "$OUT/Openzip-$VERSION-第三方源码-7-Zip-26.00.tar.xz" "$CHECKSUMS"

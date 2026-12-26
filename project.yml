@@ -8,8 +8,8 @@ options:
 settings:
   base:
     MACOSX_DEPLOYMENT_TARGET: "27.0"
-    MARKETING_VERSION: "0.4.3"
-    CURRENT_PROJECT_VERSION: "22"
+    MARKETING_VERSION: "0.4.4"
+    CURRENT_PROJECT_VERSION: "23"
     SWIFT_VERSION: "5.0"
     CODE_SIGN_STYLE: Manual
     CODE_SIGN_IDENTITY: "-"
@@ -34,6 +34,14 @@ targets:
       - path: Vendor/7zz
         buildPhase: resources
       - path: Vendor/7-Zip-License.txt
+        buildPhase: resources
+      - path: LICENSE
+        buildPhase: resources
+      - path: THIRD_PARTY_NOTICES.md
+        buildPhase: resources
+      - path: Vendor/LGPL-2.1.txt
+        buildPhase: resources
+      - path: Vendor/7-Zip-26.00-src.tar.xz
         buildPhase: resources
       - path: Assets/OpenzipIcon.icns
         buildPhase: resources

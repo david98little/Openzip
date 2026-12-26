@@ -48,7 +48,7 @@
     <key>NSPrincipalClass</key>
     <string>NSApplication</string>
     <key>NSHumanReadableCopyright</key>
-    <string>个人使用的本地归档工具</string>
+    <string>Copyright © 2026 Openzip contributors</string>
     <key>CFBundleDocumentTypes</key>
     <array>
         <dict>
