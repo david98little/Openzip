@@ -52,35 +52,35 @@ for item in \
     ditto --norsrc --noextattr "$ROOT/$item" "$SOURCE_STAGE/$item"
 done
 find "$SOURCE_STAGE" \( -name .DS_Store -o -name '._*' -o -name __MACOSX -o -name xcuserdata -o -name '*.xcuserstate' \) -prune -exec rm -rf {} +
-ditto -c -k --norsrc --noextattr --keepParent "$SOURCE_STAGE" "$OUT/Openzip-$VERSION-源码.zip"
-if [[ -n "$(unzip -Z1 "$OUT/Openzip-$VERSION-源码.zip" | grep -E '(^__MACOSX/|(^|/)\._)' || true)" ]]; then
+ditto -c -k --norsrc --noextattr --keepParent "$SOURCE_STAGE" "$OUT/Openzip-$VERSION-source.zip"
+if [[ -n "$(unzip -Z1 "$OUT/Openzip-$VERSION-source.zip" | grep -E '(^__MACOSX/|(^|/)\._)' || true)" ]]; then
     echo "源码包混入了 AppleDouble/__MACOSX 元数据，请检查打包步骤" >&2
     exit 1
 fi
 
-cp "$ROOT/Assets/AppIcon-1024.png" "$OUT/Openzip-$VERSION-图标.png"
+cp "$ROOT/Assets/AppIcon-1024.png" "$OUT/Openzip-$VERSION-icon.png"
 # 7-Zip 的 LGPL 义务：与可执行包同时提供已核验的对应源码归档。
 SEVENZIP_SOURCE="$ROOT/Vendor/7-Zip-26.00-src.tar.xz"
 if [[ ! -f "$SEVENZIP_SOURCE" ]]; then
     echo "缺少 7-Zip 26.00 对应源码：$SEVENZIP_SOURCE" >&2
     exit 1
 fi
-cp "$SEVENZIP_SOURCE" "$OUT/Openzip-$VERSION-第三方源码-7-Zip-26.00.tar.xz"
+cp "$SEVENZIP_SOURCE" "$OUT/Openzip-$VERSION-7-Zip-26.00-source.tar.xz"
 CHECKSUMS="$OUT/Openzip-$VERSION-SHA256SUMS.txt"
 (
     cd "$OUT"
     shasum -a 256 \
         "Openzip-$VERSION.dmg" \
         "Openzip-$VERSION.zip" \
-        "Openzip-$VERSION-源码.zip" \
-        "Openzip-$VERSION-图标.png" \
-        "Openzip-$VERSION-第三方源码-7-Zip-26.00.tar.xz" > "$CHECKSUMS"
+        "Openzip-$VERSION-source.zip" \
+        "Openzip-$VERSION-icon.png" \
+        "Openzip-$VERSION-7-Zip-26.00-source.tar.xz" > "$CHECKSUMS"
 )
 
 unzip -tq "$OUT/Openzip-$VERSION.zip" >/dev/null
-unzip -tq "$OUT/Openzip-$VERSION-源码.zip" >/dev/null
+unzip -tq "$OUT/Openzip-$VERSION-source.zip" >/dev/null
 hdiutil verify "$OUT/Openzip-$VERSION.dmg" >/dev/null
 (cd "$OUT" && shasum -a 256 -c "Openzip-$VERSION-SHA256SUMS.txt" >/dev/null)
 
 echo "Openzip $VERSION 发布包已完成："
-ls -lh "$OUT/Openzip-$VERSION.dmg" "$OUT/Openzip-$VERSION.zip" "$OUT/Openzip-$VERSION-源码.zip" "$OUT/Openzip-$VERSION-图标.png" "$OUT/Openzip-$VERSION-第三方源码-7-Zip-26.00.tar.xz" "$CHECKSUMS"
+ls -lh "$OUT/Openzip-$VERSION.dmg" "$OUT/Openzip-$VERSION.zip" "$OUT/Openzip-$VERSION-source.zip" "$OUT/Openzip-$VERSION-icon.png" "$OUT/Openzip-$VERSION-7-Zip-26.00-source.tar.xz" "$CHECKSUMS"
