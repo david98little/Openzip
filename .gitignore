@@ -1,0 +1,23 @@
+# 本机构建与验证产物
+.build/
+build/
+DerivedData/
+.swiftpm/
+*.xcresult
+xcuserdata/
+*.xcuserstate
+work/
+outputs/
+
+# 非公开的本地平台工作目录
+windows-port/
+
+# 历史工程副本、生成副本与编辑器/资源分支
+ArchiveDesk *.xcodeproj/
+.DS_Store
+._*
+
+# 可选图标脚本的 Python 缓存
+__pycache__/
+*.py[cod]
+.venv/

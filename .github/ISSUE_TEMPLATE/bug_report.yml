@@ -1,0 +1,76 @@
+name: 问题报告
+description: 报告可复现的缺陷。安全漏洞请走私密报告，请勿上传真实敏感归档或密码。
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈。提交前请阅读仓库的 `SECURITY.md`：安全漏洞不要通过公开 issue 报告。请先用合成或脱敏归档复现并移除日志中的用户名、路径、密码与业务数据。
+  - type: input
+    id: version
+    attributes:
+      label: Openzip 版本
+      description: 在应用“设置 → 关于”查看版本号，例如 0.4.1；若知道构建号也可一并填写，例如 0.4.1（20）。
+      placeholder: "0.4.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: 出问题的入口
+      options:
+        - 主应用
+        - 系统空格快速查看（Quick Look 扩展）
+        - 访达右键菜单（Finder 扩展）
+        - 菜单栏、Mini 或文件盒
+        - 安装、打包、源码构建或测试
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: macOS 版本与芯片
+      placeholder: "macOS 27.x，Apple Silicon / Intel"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从打开应用开始写出最小步骤。若与归档有关，请说明格式、是否加密、如何自行构造样例，不要附真实隐私文件。
+      placeholder: "1. 打开由我自行构造的……\n2. 选择……\n3. 出现……"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期结果
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 是否稳定复现？是否只在浅色/深色、窄窗口、首次启动或某个扩展入口出现？
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 附加信息
+      description: 可选。脱敏截图、录屏、错误提示或日志。不要粘贴密码、访问凭据、客户资料或完整个人路径。
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索现有 issue，没有找到相同问题的重复报告。
+          required: true
+        - label: 我已移除敏感信息，没有附带真实密码、私人归档或未经脱敏的截图与日志。
+          required: true
+        - label: 这不是需要私下报告的安全漏洞；若是，我会按 SECURITY.md 处理。
+          required: true
