@@ -14,6 +14,55 @@
 
 当前发布构建要求 **macOS 27 或更新版本**，仅包含 **Apple silicon（arm64）** 可执行文件。安装包采用 ad-hoc 临时签名，未经 Apple Developer ID 签名或公证，首次打开可能被 Gatekeeper 拦截，请在系统设置中确认允许从本仓库下载的应用。开源许可全文与对应第三方源码已包含在应用及 Release 附件中。
 
+## 界面预览
+
+以下均为 **Openzip 0.4.4 的真实窗口截图和界面操作 GIF**。演示归档、图片和地图完全为虚构的合成素材，窗口置于重新铺设的干净背景；没有真实个人文件、其他应用窗口或假界面。
+
+![Openzip 图标视图：合成示例归档与检查器预览](docs/assets/readme-03-icons-light.png)
+
+### 浏览、分栏与新建
+
+| 欢迎页 | 列表、检查器与 Flow |
+| --- | --- |
+| ![浅色欢迎页，三张合成最近记录](docs/assets/readme-01-home-light.png) | ![列表选中 Markdown，检查器显示排版预览](docs/assets/readme-02-list-markdown-light.png) |
+| 拖入归档，或从最近记录继续。 | 点选文件即看预览，常用动作浮在底部。 |
+
+| 分栏逐列展开 | 新建压缩包预设 |
+| --- | --- |
+| ![分栏视图展开设计资料并选中线稿预览](docs/assets/readme-04-columns-light.png) | ![新建面板选中尽可能小预设，格式切换为 7Z](docs/assets/readme-07-create-preset-light.png) |
+| 像访达一样沿目录链逐列浏览。 | 先选用途，格式、压缩强度与清理策略随之联动。 |
+
+### 富预览与深浅外观
+
+| Markdown 快速预览 | GeoJSON 地图与要素 |
+| --- | --- |
+| ![窗口内 Markdown 富文本快速预览](docs/assets/readme-05-quicklook-markdown-light.png) | ![窗口内 GeoJSON 彩色矢量地图与要素列表](docs/assets/readme-06-quicklook-geojson-light.png) |
+| 排版、引用、表格、任务列表与代码块。 | 自动适配范围的矢量图层与要素列表。 |
+
+| 深色欢迎页 | 图片预览与条目信息 |
+| --- | --- |
+| ![深色欢迎页与三条合成最近记录](docs/assets/readme-08-home-dark.png) | ![深色列表选中图片，右侧显示原创演示封面与属性](docs/assets/readme-09-preview-image-dark.png) |
+| 深浅外观均使用同一套清晰层次。 | 检查器直接呈现图片缩略与压缩信息。 |
+
+| 深色 GeoJSON 快速预览 | 深色代码预览 |
+| --- | --- |
+| ![深色模式下彩色矢量地图与要素列表](docs/assets/readme-10-quicklook-geojson-dark.png) | ![深色模式下 Swift 代码语法高亮与行号](docs/assets/readme-11-quicklook-code-dark.png) |
+| 地图、标签与列表在深色下保持对比。 | 带行号与语言标识的语法高亮。 |
+
+### 界面操作 GIF
+
+**列表 → 分栏 → 展开文件夹 → 预览图片**
+
+![从列表切到分栏，展开设计资料并选中线稿预览](docs/assets/demo-01-views-light.gif)
+
+**选中 GeoJSON → 打开窗口内快速预览 → 高亮地图要素并展开属性**
+
+![选中示例地图，打开快速预览，选中首个多边形并展开属性](docs/assets/demo-02-quicklook-geojson-light.gif)
+
+**新建压缩包 → 切换为“尽可能小” → 切换为“Linux 与服务器”**
+
+![新建压缩包面板中用途预设切换，格式与压缩强度随之联动](docs/assets/demo-03-create-preset-light.gif)
+
 ## 当前版本 0.4.4
 
 ### 浏览与分栏

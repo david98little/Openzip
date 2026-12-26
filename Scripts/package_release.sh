@@ -44,7 +44,7 @@ for item in \
     .gitignore .github \
     CHANGELOG.md CODE_OF_CONDUCT.md CONTRIBUTING.md LICENSE PRIVACY.md README.md SECURITY.md THIRD_PARTY_NOTICES.md \
     Package.swift project.yml ArchiveDesk.xcodeproj \
-    Assets Config Extensions Scripts Sources Tests Vendor; do
+    Assets Config docs Extensions Scripts Sources Tests Vendor; do
     if [[ ! -e "$ROOT/$item" ]]; then
         echo "源码包缺少必需文件或目录：$item" >&2
         exit 1

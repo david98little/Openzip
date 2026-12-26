@@ -10,6 +10,7 @@
 - 应用资源内嵌 MIT `LICENSE`、`THIRD_PARTY_NOTICES.md`、GNU LGPL 2.1 全文、上游 `7-Zip-License.txt` 与 7-Zip 26.00 对应源码归档；发布附件同时提供 DMG、应用 ZIP、源码 ZIP、完整第三方源码、图标与校验值。
 - “关于”页将 7-Zip 许可摘要改为“混合开源许可”；应用版权说明更新为 `Copyright © 2026 Openzip contributors`。
 - README 增加 GitHub Releases 下载入口、安装步骤及当前构建的架构与签名说明。
+- README 加入 11 张隔离副本真实截图与 3 支界面操作 GIF，全部基于合成归档和干净背景；源码打包白名单同步纳入 `docs/` 素材。
 
 ## [0.4.3] - 2026-12-22
 
